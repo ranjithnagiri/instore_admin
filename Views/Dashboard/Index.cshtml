@@ -1,0 +1,62 @@
+@model IReadOnlyList<AdminDashboardRow>
+@{
+    ViewData["Title"] = "Dashboard";
+    var totalCommunities = Model.Count;
+    var activeCommunities = Model.Count(c => string.Equals(c.CommunityStatus, "active", StringComparison.OrdinalIgnoreCase));
+    var totalStores = Model.Sum(c => c.TotalStores);
+    var activeStores = Model.Sum(c => c.ActiveStores);
+    var totalResidents = Model.Sum(c => c.TotalResidents);
+    var totalOrders = Model.Sum(c => c.TotalOrders);
+    var pendingOrders = Model.Sum(c => c.PendingOrders);
+    var completedOrders = Model.Sum(c => c.CompletedOrders);
+    var cancelledOrders = Model.Sum(c => c.CancelledOrders);
+    var totalRevenue = Model.Sum(c => c.TotalRevenue);
+    var todaysRevenue = Model.Sum(c => c.TodaysRevenue);
+}
+<h2>Dashboard</h2>
+
+<div class="row row-cols-2 row-cols-md-4 g-3 mb-4">
+    <div class="col"><div class="card kpi-card"><div class="card-body"><div class="text-muted small">Communities</div><div class="kpi-value">@activeCommunities / @totalCommunities</div></div></div></div>
+    <div class="col"><div class="card kpi-card"><div class="card-body"><div class="text-muted small">Stores</div><div class="kpi-value">@activeStores / @totalStores</div></div></div></div>
+    <div class="col"><div class="card kpi-card"><div class="card-body"><div class="text-muted small">Residents</div><div class="kpi-value">@totalResidents</div></div></div></div>
+    <div class="col"><div class="card kpi-card"><div class="card-body"><div class="text-muted small">Today's Revenue</div><div class="kpi-value">@todaysRevenue.ToString("C0")</div></div></div></div>
+    <div class="col"><div class="card kpi-card"><div class="card-body"><div class="text-muted small">Total Revenue</div><div class="kpi-value">@totalRevenue.ToString("C0")</div></div></div></div>
+    <div class="col"><div class="card kpi-card"><div class="card-body"><div class="text-muted small">Orders (Total)</div><div class="kpi-value">@totalOrders</div></div></div></div>
+    <div class="col"><div class="card kpi-card"><div class="card-body"><div class="text-muted small">Pending Orders</div><div class="kpi-value">@pendingOrders</div></div></div></div>
+    <div class="col"><div class="card kpi-card"><div class="card-body"><div class="text-muted small">Cancelled / Completed</div><div class="kpi-value">@cancelledOrders / @completedOrders</div></div></div></div>
+</div>
+
+<h4>By Community</h4>
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Community</th>
+            <th>Status</th>
+            <th>Stores</th>
+            <th>Residents</th>
+            <th>Orders (Total / Pending / Cancelled)</th>
+            <th>Today's Revenue</th>
+            <th>Total Revenue</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model.OrderByDescending(r => r.TotalRevenue))
+        {
+            <tr>
+                <td>@row.CommunityName</td>
+                <td><span class="badge bg-@(string.Equals(row.CommunityStatus, "active", StringComparison.OrdinalIgnoreCase) ? "success" : "secondary")">@row.CommunityStatus</span></td>
+                <td>@row.ActiveStores / @row.TotalStores</td>
+                <td>@row.TotalResidents</td>
+                <td>@row.TotalOrders / @row.PendingOrders / @row.CancelledOrders</td>
+                <td>@row.TodaysRevenue.ToString("C0")</td>
+                <td>@row.TotalRevenue.ToString("C0")</td>
+                <td><a class="btn btn-sm btn-outline-primary" asp-controller="Communities" asp-action="Details" asp-route-id="@row.CommunityId">Manage</a></td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="8" class="text-center text-muted">No community data yet.</td></tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,31 @@
+@model CreateStoreResponse
+@{
+    ViewData["Title"] = "Store Created";
+}
+<h2>Store Created</h2>
+
+<div class="alert alert-warning">
+    These credentials are shown <strong>once</strong>. Make sure the store owner receives them
+    (they were also sent via Email / SMS / WhatsApp) — the password reset here uses a
+    force-reset-on-first-login policy.
+</div>
+
+<div class="card" style="max-width: 480px;">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-5">Store Id</dt>
+            <dd class="col-7">@Model.StoreId</dd>
+
+            <dt class="col-5">User Id</dt>
+            <dd class="col-7">@Model.UserId</dd>
+
+            <dt class="col-5">Username</dt>
+            <dd class="col-7"><code>@Model.GeneratedUsername</code></dd>
+
+            <dt class="col-5">Temporary Password</dt>
+            <dd class="col-7"><code>@Model.GeneratedPassword</code></dd>
+        </dl>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-primary mt-3">Back to Stores</a>

@@ -1,0 +1,38 @@
+@model CreateFlatRequest
+@{
+    ViewData["Title"] = "New Flat";
+    long communityId = ViewBag.CommunityId;
+}
+<h2>New Flat</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="CreateFlat" method="post" asp-route-communityId="@communityId">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="BlockId" />
+
+            <div class="mb-3">
+                <label asp-for="FlatNumber" class="form-label"></label>
+                <input asp-for="FlatNumber" class="form-control" />
+                <span asp-validation-for="FlatNumber" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="FloorNumber" class="form-label"></label>
+                <input asp-for="FloorNumber" class="form-control" />
+            </div>
+            <div class="row">
+                <div class="col-6 mb-3">
+                    <label asp-for="OwnerName" class="form-label"></label>
+                    <input asp-for="OwnerName" class="form-control" />
+                </div>
+                <div class="col-6 mb-3">
+                    <label asp-for="OwnerContact" class="form-label"></label>
+                    <input asp-for="OwnerContact" class="form-control" />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add Flat</button>
+            <a asp-action="BlockFlats" asp-route-blockId="@Model.BlockId" asp-route-communityId="@communityId" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

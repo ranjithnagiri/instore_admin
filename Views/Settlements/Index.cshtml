@@ -1,0 +1,49 @@
+@model IReadOnlyList<SettlementSummaryRow>
+@{
+    ViewData["Title"] = "Settlements";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Settlements</h2>
+    <a class="btn btn-primary" asp-action="Approve" asp-route-storeId="@ViewBag.StoreId">+ Create &amp; Approve Settlement</a>
+</div>
+
+<form method="get" class="row g-2 mb-3" style="max-width: 400px;">
+    <div class="col-8">
+        <input type="number" name="storeId" class="form-control" placeholder="Filter by Store Id" value="@ViewBag.StoreId" />
+    </div>
+    <div class="col-4">
+        <button type="submit" class="btn btn-secondary w-100">Filter</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Store</th>
+            <th>Period</th>
+            <th>Gross</th>
+            <th>Commission</th>
+            <th>Net Payable</th>
+            <th>Status</th>
+            <th>Paid At</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.StoreName <small class="text-muted">(#@s.StoreId)</small></td>
+                <td><small>@s.PeriodStart.ToString("d") &ndash; @s.PeriodEnd.ToString("d")</small></td>
+                <td>@s.GrossAmount.ToString("C0")</td>
+                <td>@s.CommissionAmount.ToString("C0")</td>
+                <td><strong>@s.NetPayable.ToString("C0")</strong></td>
+                <td><span class="badge bg-@(string.Equals(s.Status, "paid", StringComparison.OrdinalIgnoreCase) ? "success" : "warning")">@s.Status</span></td>
+                <td>@(s.PaidAt?.ToString("g") ?? "—")</td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="7" class="text-center text-muted">No settlements found.</td></tr>
+        }
+    </tbody>
+</table>

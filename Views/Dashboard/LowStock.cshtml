@@ -1,0 +1,46 @@
+@model IReadOnlyList<LowStockRow>
+@{
+    ViewData["Title"] = "Low Stock Alerts";
+}
+<h2>Low Stock Alerts</h2>
+
+<form method="get" class="row g-2 mb-3" style="max-width: 400px;">
+    <div class="col-8">
+        <input type="number" name="communityId" class="form-control" placeholder="Filter by Community Id" value="@ViewBag.CommunityId" />
+    </div>
+    <div class="col-4">
+        <button type="submit" class="btn btn-secondary w-100">Filter</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Community</th>
+            <th>Store</th>
+            <th>Product</th>
+            <th>Stock Qty</th>
+            <th>Reserved</th>
+            <th>Sellable</th>
+            <th>Threshold</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr class="@(row.SellableQty <= row.LowStockThreshold ? "table-warning" : "")">
+                <td>@row.CommunityId</td>
+                <td>@row.StoreName</td>
+                <td>@row.ProductName</td>
+                <td>@row.StockQty</td>
+                <td>@row.ReservedQty</td>
+                <td>@row.SellableQty</td>
+                <td>@row.LowStockThreshold</td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="7" class="text-center text-muted">No low-stock items.</td></tr>
+        }
+    </tbody>
+</table>

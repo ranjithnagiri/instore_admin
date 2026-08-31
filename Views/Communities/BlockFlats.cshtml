@@ -1,0 +1,43 @@
+@model IReadOnlyList<Flat>
+@{
+    ViewData["Title"] = "Flats";
+    long blockId = ViewBag.BlockId;
+    long communityId = ViewBag.CommunityId;
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Flats <small class="text-muted">(Block #@blockId)</small></h2>
+    <div>
+        <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@communityId">Back to Community</a>
+        <a class="btn btn-primary" asp-action="CreateFlat" asp-route-blockId="@blockId" asp-route-communityId="@communityId">+ Add Flat</a>
+    </div>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Flat No.</th>
+            <th>Floor</th>
+            <th>Occupancy</th>
+            <th>Owner</th>
+            <th>Tenant</th>
+            <th>Residents</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var f in Model)
+        {
+            <tr>
+                <td>@f.FlatNumber</td>
+                <td>@f.FloorNumber</td>
+                <td><span class="badge bg-@(string.Equals(f.OccupancyStatus, "occupied", StringComparison.OrdinalIgnoreCase) ? "success" : "secondary")">@f.OccupancyStatus</span></td>
+                <td>@f.OwnerName <br /><small class="text-muted">@f.OwnerContact</small></td>
+                <td>@f.TenantName <br /><small class="text-muted">@f.TenantContact</small></td>
+                <td>@f.ResidentCount</td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="6" class="text-center text-muted">No flats yet in this block.</td></tr>
+        }
+    </tbody>
+</table>

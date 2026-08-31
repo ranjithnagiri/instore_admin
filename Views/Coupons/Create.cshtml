@@ -1,0 +1,77 @@
+@model CreateCouponRequest
+@{
+    ViewData["Title"] = "New Coupon";
+}
+<h2>New Coupon</h2>
+
+<div class="row">
+    <div class="col-md-7">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Code" class="form-label"></label>
+                    <input asp-for="Code" class="form-control text-uppercase" />
+                    <span asp-validation-for="Code" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Type" class="form-label"></label>
+                    <select asp-for="Type" class="form-select">
+                        <option value="percentage">Percentage</option>
+                        <option value="flat">Flat Amount</option>
+                        <option value="free_delivery">Free Delivery</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Value" class="form-label"></label>
+                    <input asp-for="Value" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="MinOrderAmount" class="form-label"></label>
+                    <input asp-for="MinOrderAmount" class="form-control" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CommunityId" class="form-label"></label>
+                    <input asp-for="CommunityId" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="StoreId" class="form-label"></label>
+                    <input asp-for="StoreId" class="form-control" />
+                </div>
+            </div>
+            <p class="text-muted small">Leave both blank for a platform-wide coupon, set Community only for a community offer, or Store for a single-store offer.</p>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ValidFrom" class="form-label"></label>
+                    <input asp-for="ValidFrom" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ValidTo" class="form-label"></label>
+                    <input asp-for="ValidTo" class="form-control" />
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="UsageLimitTotal" class="form-label"></label>
+                    <input asp-for="UsageLimitTotal" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="UsageLimitPerUser" class="form-label"></label>
+                    <input asp-for="UsageLimitPerUser" class="form-control" />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Create Coupon</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

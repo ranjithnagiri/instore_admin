@@ -1,0 +1,43 @@
+@model IReadOnlyList<BestSellerRow>
+@{
+    ViewData["Title"] = "Best Sellers";
+    int top = ViewBag.Top;
+}
+<h2>Best Sellers</h2>
+
+<form method="get" class="row g-2 mb-3" style="max-width: 260px;">
+    <div class="col-8">
+        <input type="number" name="top" class="form-control" value="@top" min="1" />
+    </div>
+    <div class="col-4">
+        <button type="submit" class="btn btn-secondary w-100">Top N</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Product</th>
+            <th>Qty Sold</th>
+            <th>Revenue</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ int rank = 1; }
+        @foreach (var row in Model.OrderByDescending(r => r.TotalRevenue))
+        {
+            <tr>
+                <td>@rank</td>
+                <td>@row.ProductName</td>
+                <td>@row.TotalQtySold</td>
+                <td>@row.TotalRevenue.ToString("C0")</td>
+            </tr>
+            rank++;
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="4" class="text-center text-muted">No sales data yet.</td></tr>
+        }
+    </tbody>
+</table>

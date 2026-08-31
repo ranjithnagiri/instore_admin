@@ -1,0 +1,61 @@
+@model IReadOnlyList<Coupon>
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Coupons";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Coupons</h2>
+    <a class="btn btn-primary" asp-action="Create">+ New Coupon</a>
+</div>
+
+<form method="get" class="row g-2 mb-3" style="max-width: 500px;">
+    <div class="col-6">
+        <select name="communityId" class="form-select" asp-items="ViewBag.Communities">
+            <option value="">All communities</option>
+        </select>
+    </div>
+    <div class="col-3">
+        <input type="number" name="storeId" class="form-control" placeholder="Store Id" value="@ViewBag.StoreId" />
+    </div>
+    <div class="col-3">
+        <button type="submit" class="btn btn-secondary w-100">Filter</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Type</th>
+            <th>Value</th>
+            <th>Scope</th>
+            <th>Valid</th>
+            <th>Usage Limits</th>
+            <th>Min Order</th>
+            <th>Active</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td><strong>@c.Code</strong></td>
+                <td>@c.Type</td>
+                <td>@(c.Type == "percentage" ? $"{c.Value}%" : c.Value.ToString("C0"))</td>
+                <td>
+                    @if (c.StoreId is not null) { <text>Store #@c.StoreId</text> }
+                    else if (c.CommunityId is not null) { <text>Community #@c.CommunityId</text> }
+                    else { <text>Platform-wide</text> }
+                </td>
+                <td><small>@c.ValidFrom.ToString("d") &ndash; @c.ValidTo.ToString("d")</small></td>
+                <td><small>Total: @(c.UsageLimitTotal?.ToString() ?? "∞") / User: @(c.UsageLimitPerUser?.ToString() ?? "∞")</small></td>
+                <td>@c.MinOrderAmount.ToString("C0")</td>
+                <td><span class="badge bg-@(c.IsActive ? "success" : "secondary")">@(c.IsActive ? "Active" : "Inactive")</span></td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="8" class="text-center text-muted">No coupons match this filter.</td></tr>
+        }
+    </tbody>
+</table>

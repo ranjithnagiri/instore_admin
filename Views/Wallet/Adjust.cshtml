@@ -1,0 +1,33 @@
+@model ManualWalletAdjustmentRequest
+@{
+    ViewData["Title"] = "Wallet Adjustment";
+}
+<h2>Manual Wallet Adjustment</h2>
+<p class="text-muted">Post a goodwill credit or a correcting debit to a resident's wallet. Every adjustment is tied to your admin account and reason for audit.</p>
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Adjust" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="ResidentId" class="form-label"></label>
+                <input asp-for="ResidentId" class="form-control" />
+                <span asp-validation-for="ResidentId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Amount" class="form-label"></label>
+                <input asp-for="Amount" class="form-control" />
+                <span asp-validation-for="Amount" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Remarks" class="form-label"></label>
+                <textarea asp-for="Remarks" class="form-control" rows="3" placeholder="Reason code / explanation for audit"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Post Adjustment</button>
+        </form>
+    </div>
+</div>

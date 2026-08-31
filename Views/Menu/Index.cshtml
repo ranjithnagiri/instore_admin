@@ -1,0 +1,40 @@
+@model IReadOnlyList<MenuItem>
+@{
+    ViewData["Title"] = "Menu Items";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Menu Items</h2>
+    <a class="btn btn-primary" asp-action="Create">+ New Menu Item</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Veg</th>
+            <th>Prep Time</th>
+            <th>Daily Special</th>
+            <th>Available</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.Name <br /><small class="text-muted">@m.Description</small></td>
+                <td>@m.Price.ToString("C0")</td>
+                <td>@m.VegFlag</td>
+                <td>@m.PreparationTimeMin min</td>
+                <td>@(m.IsDailySpecial ? "Yes" : "")</td>
+                <td><span class="badge bg-@(m.IsAvailable ? "success" : "secondary")">@(m.IsAvailable ? "Available" : "Unavailable")</span></td>
+                <td><a class="btn btn-sm btn-outline-secondary" asp-action="CreateAddon" asp-route-menuItemId="@m.Id">+ Addon</a></td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="7" class="text-center text-muted">No menu items yet.</td></tr>
+        }
+    </tbody>
+</table>

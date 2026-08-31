@@ -1,0 +1,41 @@
+@model CreateBlockRequest
+@{
+    ViewData["Title"] = "New Block";
+}
+<h2>New Block / Tower</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="CreateBlock" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="CommunityId" />
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="BuildingName" class="form-label"></label>
+                <input asp-for="BuildingName" class="form-control" />
+            </div>
+            <div class="row">
+                <div class="col-6 mb-3">
+                    <label asp-for="Floors" class="form-label"></label>
+                    <input asp-for="Floors" class="form-control" />
+                </div>
+                <div class="col-6 mb-3">
+                    <label asp-for="FlatsCount" class="form-label"></label>
+                    <input asp-for="FlatsCount" class="form-control" />
+                </div>
+            </div>
+            <div class="form-check mb-3">
+                <input asp-for="LiftAvailable" class="form-check-input" />
+                <label asp-for="LiftAvailable" class="form-check-label"></label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add Block</button>
+            <a asp-action="Details" asp-route-id="@Model.CommunityId" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

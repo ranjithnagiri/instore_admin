@@ -1,0 +1,27 @@
+@model UpdateStockRequest
+@{
+    ViewData["Title"] = "Update Stock";
+}
+<h2>Update Stock</h2>
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="UpdateStock" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ProductId" />
+
+            <div class="mb-3">
+                <label class="form-label">Product Id</label>
+                <input class="form-control" value="@Model.ProductId" disabled />
+            </div>
+            <div class="mb-3">
+                <label asp-for="NewStockQty" class="form-label"></label>
+                <input asp-for="NewStockQty" class="form-control" autofocus />
+                <span asp-validation-for="NewStockQty" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update Stock</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

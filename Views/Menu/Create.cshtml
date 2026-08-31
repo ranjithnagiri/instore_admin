@@ -1,0 +1,48 @@
+@model CreateMenuItemRequest
+@{
+    ViewData["Title"] = "New Menu Item";
+}
+<h2>New Menu Item</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Price" class="form-label"></label>
+                    <input asp-for="Price" class="form-control" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="VegFlag" class="form-label"></label>
+                    <select asp-for="VegFlag" class="form-select" asp-items="new SelectList(VegFlags.All)">
+                        <option value="">-- Select --</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="PreparationTimeMin" class="form-label"></label>
+                    <input asp-for="PreparationTimeMin" class="form-control" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ComboId" class="form-label"></label>
+                <input asp-for="ComboId" class="form-control" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add Menu Item</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

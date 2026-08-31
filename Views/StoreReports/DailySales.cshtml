@@ -1,0 +1,59 @@
+@model IReadOnlyList<DailySalesRow>
+@{
+    ViewData["Title"] = "Daily Sales";
+    DateOnly? from = ViewBag.From;
+    DateOnly? to = ViewBag.To;
+}
+<h2>Daily Sales</h2>
+
+<form method="get" class="row g-2 mb-3" style="max-width: 460px;">
+    <div class="col-5">
+        <input type="date" name="from" class="form-control" value="@from?.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-5">
+        <input type="date" name="to" class="form-control" value="@to?.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-2">
+        <button type="submit" class="btn btn-secondary w-100">Go</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Orders Delivered</th>
+            <th>Gross Sales</th>
+            <th>Discounts</th>
+            <th>Net Sales</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model.OrderByDescending(r => r.SaleDate))
+        {
+            <tr>
+                <td>@row.SaleDate.ToString("d")</td>
+                <td>@row.OrdersDelivered</td>
+                <td>@row.GrossSales.ToString("C0")</td>
+                <td>@row.TotalDiscounts.ToString("C0")</td>
+                <td><strong>@((row.GrossSales - row.TotalDiscounts).ToString("C0"))</strong></td>
+            </tr>
+        }
+        @if (!Model.Any())
+        {
+            <tr><td colspan="5" class="text-center text-muted">No sales data for this range.</td></tr>
+        }
+    </tbody>
+    @if (Model.Any())
+    {
+        <tfoot>
+            <tr class="table-light">
+                <th>Total</th>
+                <th>@Model.Sum(r => r.OrdersDelivered)</th>
+                <th>@Model.Sum(r => r.GrossSales).ToString("C0")</th>
+                <th>@Model.Sum(r => r.TotalDiscounts).ToString("C0")</th>
+                <th>@((Model.Sum(r => r.GrossSales) - Model.Sum(r => r.TotalDiscounts)).ToString("C0"))</th>
+            </tr>
+        </tfoot>
+    }
+</table>

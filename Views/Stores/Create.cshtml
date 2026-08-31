@@ -1,0 +1,78 @@
+@model CreateStoreRequest
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Onboard Store";
+}
+<h2>Onboard Store</h2>
+<p class="text-muted">A login username and password are generated automatically and shown once the store is created.</p>
+
+<div class="row">
+    <div class="col-md-7">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="CommunityId" class="form-label"></label>
+                <select asp-for="CommunityId" class="form-select" asp-items="ViewBag.Communities">
+                    <option value="">-- Select community --</option>
+                </select>
+                <span asp-validation-for="CommunityId" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CategoryId" class="form-label"></label>
+                    <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories">
+                        <option value="">-- Select category --</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="StoreType" class="form-label"></label>
+                    <select asp-for="StoreType" class="form-select" asp-items="ViewBag.StoreTypes">
+                        <option value="">-- Select type --</option>
+                    </select>
+                    <span asp-validation-for="StoreType" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Mobile" class="form-label"></label>
+                    <input asp-for="Mobile" class="form-control" />
+                    <span asp-validation-for="Mobile" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="GstNumber" class="form-label"></label>
+                    <input asp-for="GstNumber" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="FssaiNumber" class="form-label"></label>
+                    <input asp-for="FssaiNumber" class="form-control" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label"></label>
+                <textarea asp-for="Address" class="form-control" rows="2"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Create Store</button>
+            <a asp-action="Index" asp-route-communityId="@Model.CommunityId" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

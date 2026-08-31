@@ -1,0 +1,40 @@
+@model ApproveSettlementRequest
+@{
+    ViewData["Title"] = "Create & Approve Settlement";
+}
+<h2>Create &amp; Approve Settlement</h2>
+<p class="text-muted">Computes the settlement for the given store and period, then approves it for payout. Configure the commission basis (pre-tax vs post-tax) upstream in store/community settings; this form applies the commission % you enter.</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Approve" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="StoreId" class="form-label"></label>
+                <input asp-for="StoreId" class="form-control" />
+                <span asp-validation-for="StoreId" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-6 mb-3">
+                    <label asp-for="PeriodStart" class="form-label"></label>
+                    <input asp-for="PeriodStart" class="form-control" />
+                </div>
+                <div class="col-6 mb-3">
+                    <label asp-for="PeriodEnd" class="form-label"></label>
+                    <input asp-for="PeriodEnd" class="form-control" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CommissionPercent" class="form-label"></label>
+                <input asp-for="CommissionPercent" class="form-control" />
+                <span asp-validation-for="CommissionPercent" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Approve Settlement</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

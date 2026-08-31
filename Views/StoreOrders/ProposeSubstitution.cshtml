@@ -1,0 +1,28 @@
+@model ProposeSubstitutionRequest
+@{
+    ViewData["Title"] = "Propose Substitution";
+}
+<h2>Propose Substitution</h2>
+<p class="text-muted">Sent to the resident for approval before the item is swapped.</p>
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="ProposeSubstitution" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="OrderItemId" class="form-label"></label>
+                <input asp-for="OrderItemId" class="form-control" />
+                <span asp-validation-for="OrderItemId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Note" class="form-label"></label>
+                <textarea asp-for="Note" class="form-control" rows="3" placeholder="e.g. Out of 1kg Tomatoes, substituting with 1kg Tomatoes (local variety)"></textarea>
+                <span asp-validation-for="Note" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Proposal</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

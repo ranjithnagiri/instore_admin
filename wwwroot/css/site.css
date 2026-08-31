@@ -1,0 +1,16 @@
+body {
+    padding-top: 0.5rem;
+}
+
+.card {
+    margin-bottom: 1rem;
+}
+
+.kpi-card .kpi-value {
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+table.table td, table.table th {
+    vertical-align: middle;
+}
